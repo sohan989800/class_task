@@ -36,7 +36,7 @@
                 <p class="text-muted mb-0">Customer information list</p>
             </div>
 
-            <a href="/customers/create" class="btn btn-primary">
+            <a href="/customer/create" class="btn btn-primary">
                 Add New Account
             </a>
         </div>
@@ -65,11 +65,11 @@
                             <td>{{ $customer->number }}</td>
                             <td>{{ $customer->address }}</td>
                             <td>
-                                <a href="/customers/{{ $customer->id }}/edit" class="btn btn-sm btn-warning">
+                                <a href="/customer/{{ $customer->id }}/edit" class="btn btn-sm btn-warning">
                                     Edit
                                 </a>
 
-                                <a href="/customers/{{ $customer->id }}"  class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
+                                <a href="/customer/{{ $customer->id }}/delete"  class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">
                                     Delete
                                 </a>
                             </td>

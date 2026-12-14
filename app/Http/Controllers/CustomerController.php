@@ -18,25 +18,36 @@ class CustomerController extends Controller
     }
 
     public function save(Request $request) {
+        $validated = $request->validate([
+            'customer_name' => ['required', 'string', 'max:100' ],
+            'number' => ['required', 'string', 'max:20'],
+            'address' => ['required','string', 'max:100' ],
+        ]);
         Customer::create($request->all());
         return redirect('/customers');
     }
 
     public function delete($id) {
-        $customer = Customer::find($id);
-        $customer->delete();
         
-        // Customer::where('id', $id)->delete();
+        Customer::where('id', $id)->delete();
+        
+        // $customer = Customer::find($id);
+        // $customer->delete();
 
         return redirect('/customers');
     }
 
-    public function edit($id) {
+    public function edit(Request $request, $id) {
         $customer = Customer::find($id);
         return view('bank.customer.edit', ['customer' => $customer]); 
     }
 
     public function update(Request $request, $id) {
+        $validated = $request->validate([
+            'customer_name' => ['required', 'string', 'max:100' ],
+            'number' => ['required', 'string', 'max:20'],
+            'address' => ['required','string', 'max:100' ],
+        ]);
         Customer::where('id', $id)->update($request->except('_token', '_method'));
         return redirect('/customers');
     }

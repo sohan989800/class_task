@@ -20,16 +20,19 @@
 
                 <div class="card-body p-4">
 
-                    <form action="/customer/withdraw/{{ $withdraw->id }}" method="POST">
+                    <form action="/customer/withdraw/{{ $withdraw->id }}/update" method="POST">
                         @csrf
                         @method('PUT')
                         
                         <div class="mb-3">
                             <label class="form-label">Account Number</label>
-                            <input type="text" name="account_number"
+                            <input type="number" name="account_number"
                                 class="form-control"
                                 placeholder="Enter account number" value="{{ $withdraw->account_number }}" required>
                         </div>
+                        @error('account_number')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
 
                         <div class="mb-3">
                             <label class="form-label">Withdrawal Amount</label>
@@ -37,6 +40,9 @@
                                 class="form-control"
                                 placeholder="Enter amount" min="1" step="0.01" value="{{ $withdraw->withdrawal_amount }}" required>
                         </div>
+                        @error('withdrawal_amount')
+                            <div class="alert alert-danger">{{ $message }}</div>
+                        @enderror
 
                         <div class="d-grid">
                             <button type="submit" class="btn btn-primary">

@@ -18,6 +18,10 @@ class WithdrawController extends Controller
     }
 
     public function save(Request $request) {
+        $validated = $request->validate([
+            'account_number' => ['required', 'numeric' ],
+            'withdrawal_amount' => ['required', 'numeric'],
+        ]);
         Withdraw::create($request->all());
         return redirect('/withdraw');
     }
@@ -34,6 +38,10 @@ class WithdrawController extends Controller
     }
 
     public function update(Request $request, $id) {
+        $validated = $request->validate([
+            'account_number' => ['required', 'numeric' ],
+            'withdrawal_amount' => ['required', 'numeric'],
+        ]);
         Withdraw::where('id', $id)->update($request->except('_token', '_method'));
         return redirect('/withdraw');
     }

@@ -47,7 +47,7 @@
 
         <div class="card-body p-4">
 
-            <form id="accountForm" action="/customer/{{ $customer->id }}" method="POST">
+            <form id="accountForm" action="/customer/{{ $customer->id }}/update" method="POST">
                 @csrf
                 @method('PUT')
 
@@ -65,6 +65,9 @@
                         value="{{ $customer->customer_name }}"
                         required>
                 </div>
+                @error('customer_name')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
 
                 <!-- Mobile Number -->
                 <div class="mb-3">
@@ -80,6 +83,9 @@
                         value="{{ $customer->number }}"
                         required>
                 </div>
+                @error('number')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
 
                 <!-- Address -->
                 <div class="mb-4">
@@ -94,6 +100,9 @@
                         placeholder="Enter customer address"
                         required>{{ $customer->address }}</textarea>
                 </div>
+                @error('address')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                @enderror
 
                 <!-- Buttons -->
                 <div class="d-flex justify-content-end gap-2">

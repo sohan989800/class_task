@@ -47,11 +47,11 @@ Route::get('/categories/edit', [CategoriesController::class, 'edit']);
 
 //Customer Data//
 Route::get('/customers', [CustomerController::class, 'index']);
-Route::get('/customers/create', [CustomerController::class, 'create']);
-Route::post('/customers/save', [CustomerController::class, 'save']);
-Route::get('/customers/{id}', [CustomerController::class, 'delete']);
-Route::get('/customers/{id}/edit', [CustomerController::class, 'edit']);
-Route::put('/customer/{id}', [CustomerController::class, 'update']);
+Route::get('/customer/create', [CustomerController::class, 'create']);
+Route::post('/customer/save', [CustomerController::class, 'save']);
+Route::get('/customer/{id}/delete', [CustomerController::class, 'delete']);
+Route::get('/customer/{id}/edit', [CustomerController::class, 'edit']);
+Route::put('/customer/{id}/update', [CustomerController::class, 'update']);
 
 //Deposit//
 Route::get('/deposit', [DepositController::class, 'index']);
@@ -59,7 +59,7 @@ Route::get('/customer/deposit', [DepositController::class, 'deposit']);
 Route::post('/customer/deposit/save', [DepositController::class, 'save']);
 Route::get('/customer/deposit/{id}/delete', [DepositController::class, 'delete']);
 Route::get('/customer/deposit/{id}/edit', [DepositController::class, 'edit']);
-Route::put('/customer/deposit/{id}', [DepositController::class, 'update']);
+Route::put('/customer/deposit/{id}/update', [DepositController::class, 'update']);
 
 
 //Withdraw//
@@ -68,4 +68,4 @@ Route::get('/customer/withdraw', [WithdrawController::class, 'withdraw']);
 Route::post('/customer/withdraw/save', [WithdrawController::class, 'save']);
 Route::get('/customer/withdraw/{id}/delete', [WithdrawController::class, 'delete']);
 Route::get('/customer/withdraw/{id}/edit', [WithdrawController::class, 'edit']);
-Route::put('/customer/withdraw/{id}', [WithdrawController::class, 'update']);
+Route::put('/customer/withdraw/{id}/update', [WithdrawController::class, 'update']);

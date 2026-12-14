@@ -18,6 +18,10 @@ class DepositController extends Controller
     }
 
     public function save(Request  $request) {
+        $validated = $request->validate([
+            'account_number' => ['required', 'numeric' ],
+            'deposit_amount' => ['required', 'numeric'],
+        ]);
         Deposit::create($request->all());
         return redirect('/deposit');
     }
@@ -34,6 +38,10 @@ class DepositController extends Controller
     }
 
     public function update(Request $request, $id) {
+        $validated = $request->validate([
+            'account_number' => ['required', 'numeric' ],
+            'deposit_amount' => ['required', 'numeric'],
+        ]);
         Deposit::where('id', $id)->update($request->except('_token', '_method'));
         return redirect('/deposit');
     }
